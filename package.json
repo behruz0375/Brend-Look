@@ -1,0 +1,16 @@
+{
+  "name": "kiyim-bozor",
+  "version": "1.0.0",
+  "description": "Kiyim Bozor — to'liq onlayn kiyim do'koni (mehmon / user / admin panel, dastafka, 3D kiyib ko'rish, dizayn studiyasi)",
+  "type": "module",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "dev": "node --watch server.js"
+  },
+  "engines": {
+    "node": ">=22.5.0"
+  },
+  "author": "",
+  "license": "MIT"
+}

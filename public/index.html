@@ -1,0 +1,251 @@
+<!DOCTYPE html>
+<html lang="uz" data-theme="light">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Kiyim Bozor — Zamonaviy onlayn kiyim do'koni</title>
+  <meta name="description" content="Zamonaviy onlayn kiyim do'koni. 3D kiyib ko'rish, dizayn studiyasi va tez yetkazib berish xizmati.">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E👕%3C/text%3E%3C/svg%3E">
+  <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+
+  <!-- ===== TOP BAR ===== -->
+  <div class="topbar">
+    <div class="container">
+      <div class="socials" id="social-links"></div>
+      <div class="tb-right">
+        <span id="tb-phone"></span>
+        <a href="/courier" target="_blank" class="tb-link">🛵 Kuryer paneli</a>
+        <a href="/admin" target="_blank" class="tb-link tb-admin">⚙️ Admin panel</a>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===== HEADER ===== -->
+  <header class="header">
+    <div class="container">
+      <div class="logo" data-view="home"><b id="logo-text">KIYIM<span>BOZOR</span></b><small id="logo-sub">Fashion ecosystem</small></div>
+      <div class="search">
+        <svg class="ico" viewBox="0 0 24 24"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+        <input type="text" id="search-input" placeholder="Kiyim, brend yoki kategoriya qidiring...">
+        <button id="search-btn" aria-label="Qidirish"></button>
+      </div>
+      <div class="header-actions">
+        <button class="btn-icon theme-toggle" title="Mavzu (oq/qora/yashil)"></button>
+        <button class="btn-icon" id="cart-btn" title="Savatcha">
+          <span class="count-bubble hidden" id="cart-count">0</span>
+        </button>
+        <button class="acct-btn" id="acct-btn"><span class="av" id="acct-av"></span><span id="acct-name">Kirish</span></button>
+        <button class="hamburger" id="hamburger" title="Menyu"></button>
+      </div>
+    </div>
+  </header>
+
+  <!-- ===== NAV ===== -->
+  <nav class="mainnav">
+    <div class="container" id="mainnav"></div>
+  </nav>
+
+  <main class="container">
+
+    <!-- ===== HOME ===== -->
+    <section class="view active" id="view-home">
+      <div class="hero">
+        <div class="hero-copy">
+          <span class="eyebrow" id="hero-eyebrow">Yangi mavsum 2026</span>
+          <h1 id="hero-title">Uslub. Sifat. <em>Ishonch.</em></h1>
+          <p id="hero-subtitle"></p>
+          <div class="hero-cta">
+            <button class="btn btn-brand btn-lg" data-view="catalog"></button>
+            <button class="btn btn-ghost btn-lg" data-view="tryon"></button>
+          </div>
+          <div class="hero-stats">
+            <div><b id="stat-products">0+</b><span>Mahsulotlar</span></div>
+            <div><b>24s</b><span>Yetkazib berish</span></div>
+            <div><b>14 kun</b><span>Qaytarish kafolati</span></div>
+          </div>
+        </div>
+        <div class="hero-visual">
+          <img src="https://images.unsplash.com/photo-1483985988355-763728e1935b?q=80&w=1000" alt="Fashion">
+          <div class="hero-float hf-1" id="hf-1"></div>
+          <div class="hero-float hf-2" id="hf-2"></div>
+        </div>
+      </div>
+
+      <div class="features" id="features"></div>
+
+      <div class="section">
+        <div class="section-head">
+          <div><div class="eyebrow">Kategoriyalar</div><h2>Nimadan boshlaymiz?</h2></div>
+        </div>
+        <div class="cat-bar" id="home-cats"></div>
+      </div>
+
+      <div class="section">
+        <div class="section-head">
+          <div><div class="eyebrow">Tavsiya etamiz</div><h2>Ommabop mahsulotlar</h2><p>Eng ko'p yoqtirilgan va sotib olingan kiyimlar</p></div>
+          <button class="btn btn-soft" data-view="catalog">Barchasi <svg class="ico" viewBox="0 0 24 24"><line x1="5" x2="19" y1="12" y2="12"/><polyline points="12 5 19 12 12 19"/></svg></button>
+        </div>
+        <div class="grid" id="home-products"></div>
+      </div>
+
+      <div class="section" id="reviews-section" style="display:none">
+        <div class="section-head"><div><div class="eyebrow">Mijozlar fikri</div><h2>Sharhlar va baholar</h2><p>Xaridorlarimiz nima deyishadi</p></div></div>
+        <div class="reviews-grid" id="home-reviews"></div>
+      </div>
+    </section>
+
+    <!-- ===== CATALOG ===== -->
+    <section class="view" id="view-catalog">
+      <div class="section">
+        <div class="section-head">
+          <div><div class="eyebrow">Katalog</div><h2 id="catalog-title">Barcha kiyimlar</h2><p id="catalog-count"></p></div>
+          <div class="tools">
+            <select class="select" id="sort-select">
+              <option value="new">Yangi kelganlar</option>
+              <option value="popular">Ommabop</option>
+              <option value="price_asc">Arzon → Qimmat</option>
+              <option value="price_desc">Qimmat → Arzon</option>
+            </select>
+          </div>
+        </div>
+        <div class="cat-bar" id="catalog-cats" style="margin-bottom:24px"></div>
+        <div class="grid" id="catalog-products"></div>
+      </div>
+    </section>
+
+    <!-- ===== DESIGN STUDIO ===== -->
+    <section class="view" id="view-studio">
+      <div class="section">
+        <div class="section-head">
+          <div><div class="eyebrow">Dizayn studiyasi</div><h2>O'z kiyimingizni yarating</h2><p>Kiyim turini, rangini tanlang, matn va logo qo'shing — 3D'da real ko'rinishda</p></div>
+        </div>
+        <div id="studio-root"></div>
+      </div>
+    </section>
+
+    <!-- ===== 3D TRY-ON ===== -->
+    <section class="view" id="view-tryon">
+      <div class="section">
+        <div class="section-head">
+          <div><div class="eyebrow">Virtual kiyinish xonasi</div><h2>3D — kiyimni odamga kiydirib ko'ring</h2><p>Mahsulotni tanlang, tana o'lchamini sozlang va 360° aylantirib ko'ring</p></div>
+        </div>
+        <div id="tryon-root"></div>
+      </div>
+    </section>
+
+    <!-- ===== ORDERS ===== -->
+    <section class="view" id="view-orders">
+      <div class="section">
+        <div class="section-head"><div><div class="eyebrow">Yetkazib berish</div><h2>Mening buyurtmalarim</h2><p>Buyurtmalaringiz holati va yetkazib berish jarayoni</p></div>
+          <button class="btn btn-soft btn-sm" id="orders-refresh"><svg class="ico" viewBox="0 0 24 24"><path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/><path d="M3 3v5h5"/></svg> Yangilash</button>
+        </div>
+        <div id="orders-root"></div>
+      </div>
+    </section>
+
+    <!-- ===== PROFILE ===== -->
+    <section class="view" id="view-profile">
+      <div class="section">
+        <div class="section-head"><div><div class="eyebrow">Shaxsiy kabinet</div><h2>Mening profilim</h2></div></div>
+        <div id="profile-root"></div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- ===== FOOTER ===== -->
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div>
+          <div class="logo" style="margin-bottom:12px"><b id="footer-logo">KIYIM<span>BOZOR</span></b></div>
+          <p id="footer-about" style="max-width:280px"></p>
+          <div class="socials" id="footer-socials" style="display:flex;gap:10px;margin-top:6px"></div>
+        </div>
+        <div>
+          <h5>Do'kon</h5>
+          <a data-view="home">Bosh sahifa</a><a data-view="catalog">Katalog</a>
+          <a data-view="studio">Dizayn studiyasi</a><a data-view="tryon">3D kiyib ko'rish</a>
+        </div>
+        <div>
+          <h5>Yordam</h5>
+          <a data-view="orders">Buyurtmani kuzatish</a>
+          <a data-courier-apply style="cursor:pointer">🛵 Kuryerlikka ishga kirish</a>
+          <a data-view="profile">Profil</a><a href="/admin" target="_blank">Admin panel</a>
+        </div>
+        <div>
+          <h5>Aloqa</h5>
+          <p id="footer-phone"></p>
+          <p>Ish vaqti: 9:00 — 21:00</p>
+          <p>Toshkent, O'zbekiston</p>
+        </div>
+      </div>
+      <div class="footer-bottom">© 2026 <span id="foot-name">Kiyim Bozor</span>. Barcha huquqlar himoyalangan. Node.js + SQLite backend bilan ishlaydi.</div>
+    </div>
+  </footer>
+
+  <!-- ===== OVERLAY / DRAWERS / MODALS ===== -->
+  <div class="overlay" id="overlay"></div>
+
+  <!-- Mobile menu -->
+  <aside class="mobile-menu" id="mobile-menu"></aside>
+
+  <!-- Cart drawer -->
+  <aside class="drawer" id="cart-drawer">
+    <div class="drawer-head">
+      <h3>Savatcha</h3>
+      <button class="modal-close" data-close></button>
+    </div>
+    <div class="drawer-body" id="cart-body"></div>
+    <div class="drawer-foot" id="cart-foot"></div>
+  </aside>
+
+  <!-- Auth modal -->
+  <div class="modal" id="auth-modal" style="--mw:420px">
+    <div class="modal-head"><h3 id="auth-title">Xush kelibsiz</h3><button class="modal-close" data-close></button></div>
+    <div class="tabs" id="auth-tabs">
+      <button class="active" data-auth="register">Ro'yxatdan o'tish</button>
+      <button data-auth="login">Kirish</button>
+    </div>
+    <div id="auth-body"></div>
+  </div>
+
+  <!-- Product quick view -->
+  <div class="modal" id="product-modal" style="--mw:820px">
+    <div class="modal-head"><h3>Mahsulot</h3><button class="modal-close" data-close></button></div>
+    <div id="product-body"></div>
+  </div>
+
+  <!-- Checkout modal -->
+  <div class="modal" id="checkout-modal" style="--mw:560px">
+    <div class="modal-head"><h3>Buyurtmani rasmiylashtirish</h3><button class="modal-close" data-close></button></div>
+    <div id="checkout-body"></div>
+  </div>
+
+  <!-- Order detail / tracking modal -->
+  <div class="modal" id="order-modal" style="--mw:600px">
+    <div class="modal-head"><h3>Buyurtma tafsiloti</h3><button class="modal-close" data-close></button></div>
+    <div id="order-body"></div>
+  </div>
+
+  <!-- Review modal -->
+  <div class="modal" id="review-modal" style="--mw:460px">
+    <div class="modal-head"><h3>Sharh qoldirish</h3><button class="modal-close" data-close></button></div>
+    <div id="review-body"></div>
+  </div>
+
+  <!-- Courier application modal -->
+  <div class="modal" id="courier-apply-modal" style="--mw:480px">
+    <div class="modal-head"><h3>🛵 Kuryerlikka ariza</h3><button class="modal-close" data-close></button></div>
+    <div id="courier-apply-body"></div>
+  </div>
+
+  <script src="/vendor/three.min.js"></script>
+  <script src="/js/common.js"></script>
+  <script src="/js/tryon.js"></script>
+  <script src="/js/design.js"></script>
+  <script src="/js/app.js"></script>
+</body>
+</html>
